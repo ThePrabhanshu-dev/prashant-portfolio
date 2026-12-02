@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070b16"/>
+      <stop offset="55%" stop-color="#0c1322"/>
+      <stop offset="100%" stop-color="#131c30"/>
+    </linearGradient>
+    <linearGradient id="acc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="50%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="0.85" cy="0.1" r="0.6">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="0.1" cy="0.95" r="0.6">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow1)"/>
+  <rect width="1200" height="630" fill="url(#glow2)"/>
+
+  <g opacity="0.14" stroke="#94a3b8" stroke-width="1">
+    <path d="M0 90 H1200 M0 180 H1200 M0 270 H1200 M0 360 H1200 M0 450 H1200 M0 540 H1200"/>
+    <path d="M100 0 V630 M300 0 V630 M500 0 V630 M700 0 V630 M900 0 V630 M1100 0 V630"/>
+  </g>
+
+  <rect x="72" y="70" width="6" height="74" fill="url(#acc)"/>
+
+  <text x="104" y="106" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="22" font-weight="600" letter-spacing="6" fill="#22d3ee">PRASHANT KUMAR RAI</text>
+  <text x="104" y="176" font-family="Archivo, Helvetica, Arial, sans-serif" font-size="58" font-weight="800" fill="#f3f6ff">Power BI Developer</text>
+  <text x="104" y="222" font-family="Helvetica, Arial, sans-serif" font-size="27" fill="#c4cee8">Power BI &#183; DAX &#183; Power Query &#183; Microsoft Fabric &#183; SQL Server</text>
+
+  <text x="104" y="300" font-family="JetBrains Mono, Consolas, monospace" font-size="21" fill="#8e9abf">Turning raw business data into decisions that move the business.</text>
+
+  <g font-family="Archivo, Helvetica, Arial, sans-serif">
+    <rect x="104" y="360" width="250" height="104" rx="16" fill="#0f1729" stroke="#22d3ee" stroke-opacity="0.35"/>
+    <text x="132" y="424" font-size="46" font-weight="800" fill="#f3f6ff">3.5+</text>
+    <text x="132" y="450" font-size="14" font-weight="600" letter-spacing="2" fill="#8e9abf">YEARS IN BI</text>
+
+    <rect x="382" y="360" width="250" height="104" rx="16" fill="#0f1729" stroke="#2563eb" stroke-opacity="0.45"/>
+    <text x="410" y="424" font-size="46" font-weight="800" fill="#f3f6ff">4+</text>
+    <text x="410" y="450" font-size="14" font-weight="600" letter-spacing="2" fill="#8e9abf">CERTIFICATIONS</text>
+
+    <rect x="660" y="360" width="250" height="104" rx="16" fill="#0f1729" stroke="#7c3aed" stroke-opacity="0.45"/>
+    <text x="688" y="424" font-size="46" font-weight="800" fill="#f3f6ff">4</text>
+    <text x="688" y="450" font-size="14" font-weight="600" letter-spacing="2" fill="#8e9abf">LIVE DASHBOARDS</text>
+  </g>
+
+  <text x="104" y="556" font-family="Helvetica, Arial, sans-serif" font-size="19" fill="#6c779b">Noida, Delhi NCR, India &#183; prashant.2.eng@gmail.com &#183; +91 89601 88722</text>
+</svg>

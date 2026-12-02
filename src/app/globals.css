@@ -1,0 +1,502 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   THEME TOKENS — midnight data-lab system
+   ========================================================================== */
+
+@theme {
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-script: var(--font-homemade), "Comic Sans MS", cursive;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: #070b16;
+  --color-paper-card: #0c1322;
+  --color-ink: #f3f6ff;
+  --color-lilac: #7c3aed;
+  --color-lime: #22d3ee;
+  --color-forest: #2563eb;
+
+  --radius-pill: 999px;
+
+  --shadow-pop: 0 10px 9px rgba(0, 0, 0, 0.08);
+  --shadow-badge: 0 4px 14px rgba(0, 0, 0, 0.18);
+  --shadow-script: 0 1px 6px rgba(0, 0, 0, 0.4);
+  --shadow-frame: 0 22px 44px -26px rgba(2, 6, 23, 0.9);
+
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out-soft: cubic-bezier(0.22, 0.9, 0.3, 1);
+
+  --animate-marquee: marquee 38s linear infinite;
+  --animate-blink: blink 1s steps(2) infinite;
+  --animate-float: float 9s ease-in-out infinite;
+  --animate-float-slow: float 14s ease-in-out infinite;
+  --animate-drift: drift 22s ease-in-out infinite alternate;
+  --animate-spin-slow: spin 22s linear infinite;
+  --animate-pulse-ring: pulse-ring 2.6s ease-out infinite;
+  --animate-gradient: gradient-shift 8s ease infinite;
+  --animate-shimmer: shimmer 3.2s linear infinite;
+  --animate-scroll-hint: scroll-hint 2s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   Semantic surface variables — midnight navy is the default, paper is the
+   alternate. Every component reads these tokens, so the whole site retheme
+   happens here.
+   -------------------------------------------------------------------------- */
+
+:root {
+  color-scheme: dark;
+
+  /* Surface stack */
+  --paper: #070b16;
+  --paper-card: #0c1322;
+  --paper-frame: #0f1729;
+  --paper-tint: #131c30;
+  --paper-deep: #1a2440;
+
+  /* Text stack */
+  --ink: #f3f6ff;
+  --ink-dim: #c4cee8;
+  --ink-muted: #8e9abf;
+  --ink-soft: #6c779b;
+
+  /* Accents */
+  --lilac: #7c3aed;
+  --lilac-deep: #a78bfa;
+  --lilac-ink: #ddd6fe;
+  --lime: #22d3ee;
+  --lime-ink: #04121c;
+  --forest: #2563eb;
+  --forest-soft: #60a5fa;
+  --olive: #38bdf8;
+
+  --rule: rgba(148, 163, 184, 0.22);
+  --rule-soft: rgba(148, 163, 184, 0.12);
+
+  --shadow-card: 0 20px 45px -26px rgba(2, 6, 23, 0.95);
+  --shadow-card-lift: 0 32px 70px -28px rgba(2, 6, 23, 1);
+  --shadow-pill: 0 12px 34px -14px rgba(2, 6, 23, 0.95);
+
+  --grid-line: rgba(148, 163, 184, 0.08);
+  --grain-opacity: 0.22;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+
+  --paper: #f4f6fb;
+  --paper-card: #ffffff;
+  --paper-frame: #ffffff;
+  --paper-tint: #eef1f8;
+  --paper-deep: #e4e9f4;
+
+  --ink: #0d1424;
+  --ink-dim: #3d4763;
+  --ink-muted: #66708c;
+  --ink-soft: #8b94ad;
+
+  --lilac: #ede4ff;
+  --lilac-deep: #6d28d9;
+  --lilac-ink: #4c1d95;
+  --lime: #cffafe;
+  --lime-ink: #0e4a5a;
+  --forest: #1d4ed8;
+  --forest-soft: #1d4ed8;
+  --olive: #0369a1;
+
+  --rule: rgba(13, 20, 36, 0.14);
+  --rule-soft: rgba(13, 20, 36, 0.07);
+
+  --shadow-card: 0 18px 40px -28px rgba(13, 20, 36, 0.45);
+  --shadow-card-lift: 0 28px 60px -30px rgba(13, 20, 36, 0.55);
+  --shadow-pill: 0 10px 30px -14px rgba(13, 20, 36, 0.45);
+
+  --grid-line: rgba(13, 20, 36, 0.06);
+  --grain-opacity: 0.35;
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+
+* {
+  border-color: var(--rule-soft);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 7rem;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink-dim);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  color: var(--ink);
+  font-family: var(--font-display);
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+  font-weight: 700;
+}
+
+::selection {
+  background: var(--lilac);
+  color: #ffffff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--paper-tint);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--forest);
+  border-radius: 999px;
+  border: 2px solid var(--paper-tint);
+}
+
+/* ==========================================================================
+   UTILITIES
+   ========================================================================== */
+
+@utility text-strong {
+  color: var(--ink);
+}
+
+@utility text-muted {
+  color: var(--ink-muted);
+}
+
+@utility text-lilac {
+  color: var(--lilac-deep);
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(
+    100deg,
+    var(--forest) 0%,
+    var(--forest-soft) 38%,
+    var(--olive) 68%,
+    var(--forest) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility glass {
+  background: color-mix(in srgb, var(--paper-card) 88%, transparent);
+  border: 1px solid var(--rule-soft);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+}
+
+@utility glass-strong {
+  background: color-mix(in srgb, var(--paper-card) 96%, transparent);
+  border: 1px solid var(--rule);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+}
+
+@utility perspective {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+@utility preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@utility grid-bg {
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: center center;
+}
+
+/* ==========================================================================
+   EDITORIAL COMPONENTS
+   ========================================================================== */
+
+/* A framed surface — layered card with hairline rule and ambient glow */
+.paper-frame {
+  background: var(--paper-frame);
+  border: 1px solid var(--rule);
+  box-shadow: var(--shadow-frame), 0 0 0 1px rgba(34, 211, 238, 0.04);
+  border-radius: 18px;
+}
+
+/* Handwritten overlay accent */
+.script-text {
+  font-family: var(--font-script);
+  color: var(--lilac-deep);
+  text-shadow: var(--shadow-script);
+  letter-spacing: 0;
+}
+
+/* Giant display type that scales with the viewport */
+.display-xl {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 0.92;
+  font-size: clamp(2.75rem, 8.2vw, 7.5rem);
+}
+
+.display-lg {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  font-size: clamp(2.1rem, 5.6vw, 4.6rem);
+}
+
+/* Corner brackets used around editorial blocks */
+.corner-bracket {
+  position: relative;
+}
+.corner-bracket::before,
+.corner-bracket::after {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+  border-color: var(--ink);
+  opacity: 0.55;
+}
+.corner-bracket::before {
+  top: -14px;
+  left: -14px;
+  border-top: 2px solid;
+  border-left: 2px solid;
+}
+.corner-bracket::after {
+  bottom: -14px;
+  right: -14px;
+  border-bottom: 2px solid;
+  border-right: 2px solid;
+}
+
+/* Soft paper grain */
+.paper-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+html[data-theme="light"] .paper-grain::before {
+  mix-blend-mode: multiply;
+}
+
+/* Pill button base */
+.pill-ink {
+  border-radius: 999px;
+  background: var(--forest);
+  color: #ffffff;
+}
+.pill-lilac {
+  border-radius: 999px;
+  background: var(--lilac);
+  color: #ffffff;
+}
+
+/* Gradient text helper for accent headings */
+.accent-gradient {
+  background-image: linear-gradient(100deg, var(--lime) 0%, var(--forest-soft) 55%, var(--lilac-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Ambient border glow for highlight surfaces */
+.glow-ring {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--paper-card), var(--paper-card)) padding-box,
+    linear-gradient(120deg, var(--lime), var(--forest-soft), var(--lilac-deep)) border-box;
+}
+
+/* ==========================================================================
+   KEYFRAMES
+   ========================================================================== */
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -20px, 0);
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(36px, -52px, 0) scale(1.1);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.85;
+  }
+  70%,
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes scroll-hint {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(7px);
+    opacity: 1;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hide the native cursor only when the custom cursor is active */
+@media (hover: hover) and (pointer: fine) {
+  html.custom-cursor-active,
+  html.custom-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+.sr-only-focusable:not(:focus):not(:focus-within) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Skip link — hidden until keyboard focus, then pinned to the top-left */
+.skip-to-content {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.skip-to-content:focus,
+.skip-to-content:focus-visible {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 200;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0.6rem 1.1rem;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  border-radius: 999px;
+  border: 1px solid var(--ink);
+  background: var(--paper-card);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-badge);
+  outline: none;
+}
