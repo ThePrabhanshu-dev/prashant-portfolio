@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint src",
     "preview": "node scripts/serve-export.mjs 4180",
+    "generate:resume": "node scripts/generate-resume.mjs",
     "generate:og": "node scripts/generate-og-image.mjs",
     "generate:icons": "node scripts/generate-icons.mjs"
   },

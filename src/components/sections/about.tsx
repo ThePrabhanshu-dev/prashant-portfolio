@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import {
   BarChart3,
   Database,
@@ -66,10 +67,35 @@ export function About() {
                 className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,var(--lilac)_0%,transparent_60%)] opacity-50"
               />
 
-              {/* Analyst illustration (CSS-only, no external asset) */}
+              {/* Photo collage (local assets, no external source) */}
               <div className="relative mx-auto flex max-w-sm flex-col items-center">
-                <div className="relative mb-6 grid h-28 w-28 place-items-center rounded-[2rem] bg-[var(--paper-deep)] shadow-[var(--shadow-frame)]">
-                  <BarChart3 size={44} className="text-[var(--lime)]" strokeWidth={1.5} />
+                <div className="relative mb-9 w-full">
+                  <figure className="paper-frame relative overflow-hidden">
+                    <div className="relative aspect-[3/4] bg-[var(--paper-tint)]">
+                      <Image
+                        src={siteConfig.photos.secondary}
+                        alt="Prashant Kumar Rai working on a business intelligence report"
+                        fill
+                        sizes="(max-width: 1024px) 90vw, 30vw"
+                        className="object-cover"
+                      />
+                    </div>
+                  </figure>
+
+                  <figure className="paper-frame absolute -bottom-7 -right-3 w-28 overflow-hidden shadow-[var(--shadow-card-lift)] sm:-right-6 sm:w-32">
+                    <div className="relative aspect-[3/4] bg-[var(--paper-tint)]">
+                      <Image
+                        src={siteConfig.photos.portrait}
+                        alt="Prashant Kumar Rai, Power BI Developer"
+                        fill
+                        sizes="128px"
+                        className="object-cover"
+                      />
+                    </div>
+                    <figcaption className="bg-[var(--paper-frame)] px-2 py-1 text-center text-[9px] font-semibold uppercase tracking-[0.14em] text-[var(--ink-muted)]">
+                      Prashant
+                    </figcaption>
+                  </figure>
                 </div>
 
                 <div className="w-full space-y-2.5">

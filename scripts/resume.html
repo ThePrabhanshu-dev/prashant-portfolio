@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Prashant Kumar Rai — Resume</title>
+    <style>
+      /* Source of truth for public/resume.pdf.
+         Render with: npm run generate:resume  (Chrome headless --print-to-pdf) */
+
+      @page {
+        size: letter;
+        margin: 0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Aptos", "Calibri", "Segoe UI", Arial, sans-serif;
+        font-size: 8.9pt;
+        line-height: 11pt;
+        color: #2d3741;
+        font-variant-ligatures: none;
+        font-feature-settings: "liga" 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .page {
+        position: relative;
+        width: 612pt;
+        height: 792pt;
+        padding: 0 45.4pt 0 46.8pt;
+        overflow: hidden;
+        page-break-after: always;
+      }
+
+      .page:last-of-type {
+        page-break-after: auto;
+      }
+
+      /* ---------- header ---------- */
+
+      .masthead {
+        padding-top: 39pt;
+        text-align: center;
+      }
+
+      .masthead h1 {
+        margin: 0;
+        font-size: 18.9pt;
+        font-weight: 700;
+        line-height: 22pt;
+        color: #1b3f5f;
+        letter-spacing: 0.6pt;
+      }
+
+      .masthead .tagline {
+        margin: 0;
+        font-size: 8.5pt;
+        font-weight: 700;
+        line-height: 11pt;
+        color: #306991;
+        letter-spacing: 0.6pt;
+      }
+
+      .masthead .contact {
+        margin: 0;
+        font-size: 7.55pt;
+        line-height: 10pt;
+        color: #2d3741;
+      }
+
+      /* ---------- sections ---------- */
+
+      section {
+        margin-top: 3.5pt;
+      }
+
+      h2 {
+        margin: 0;
+        padding-bottom: 2pt;
+        border-bottom: 0.6pt solid #6c9ab8;
+        font-size: 9.46pt;
+        font-weight: 700;
+        line-height: 12pt;
+        letter-spacing: 0.4pt;
+        color: #1b3f5f;
+        text-transform: uppercase;
+      }
+
+      p {
+        margin: 0;
+      }
+
+      ul {
+        margin: 0;
+        padding: 0 0 0 10.8pt;
+        list-style: none;
+      }
+
+      li {
+        position: relative;
+        margin: 0;
+      }
+
+      li::before {
+        content: "\2022";
+        position: absolute;
+        left: -7.2pt;
+      }
+
+      .entry {
+        margin-top: 2.6pt;
+      }
+
+      .entry:first-of-type {
+        margin-top: 0;
+      }
+
+      .entry-title {
+        font-weight: 700;
+      }
+
+      /* ---------- footer ---------- */
+
+      .footer {
+        position: absolute;
+        right: 0;
+        bottom: 34pt;
+        left: 0;
+        text-align: center;
+        font-size: 6.95pt;
+        line-height: 9pt;
+        color: #78828c;
+      }
+
+      .footer .page-no {
+        color: #2d3741;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ============================ PAGE 1 ============================ -->
+    <div class="page">
+      <header class="masthead">
+        <h1>PRASHANT KUMAR RAI</h1>
+        <p class="tagline">POWER BI DEVELOPER | MICROSOFT FABRIC | SQL SERVER</p>
+        <p class="contact">
+          Noida, Delhi NCR, India | +91-8960188722 | prashant.2.eng@gmail.com |
+          github.com/PrashantRai25
+        </p>
+      </header>
+
+      <section>
+        <h2>Professional Summary</h2>
+        <p>
+          Power BI Developer and Data Analyst with 4+ years of experience delivering
+          business intelligence and reporting solutions across finance, retail, and
+          operations. Experienced in developing Power BI reports, building data models
+          and DAX measures, transforming data with Power Query, and integrating SQL
+          Server views and business data sources. Hands-on exposure to Power BI Service
+          administration, gateway configuration, scheduled refresh, and refresh issue
+          troubleshooting. Knowledge of Microsoft Fabric, SQL performance concepts
+          including indexing and window functions, and basic Python for data handling.
+          Focused on reliable reporting, data accuracy, and translating business
+          requirements into actionable insights.
+        </p>
+      </section>
+
+      <section>
+        <h2>Technical Skills</h2>
+        <p>
+          <b>Power BI Development:</b> Power BI Desktop, report development, dashboard
+          design, DAX measures, Power Query (M), semantic data modelling, drill-through,
+          KPI reporting
+        </p>
+        <p>
+          <b>Power BI Service &amp; Gateways:</b> Workspaces, semantic models/datasets,
+          scheduled refresh, dataflows, on-premises data gateway setup and
+          configuration, refresh monitoring and troubleshooting, Row-Level Security
+          (RLS)
+        </p>
+        <p>
+          <b>Microsoft Fabric:</b> Microsoft Fabric fundamentals, workspace and data
+          platform concepts
+        </p>
+        <p>
+          <b>SQL Server Development:</b> SQL queries, views, joins, CTEs, stored
+          procedures, subqueries, data validation and reconciliation
+        </p>
+        <p>
+          <b>SQL Performance &amp; Analytics:</b> Indexing fundamentals, query
+          optimization, ranking/window functions (ROW_NUMBER, RANK, DENSE_RANK),
+          aggregations
+        </p>
+        <p><b>Python:</b> Basic Python, pandas fundamentals, data handling and analysis</p>
+      </section>
+
+      <section>
+        <h2>Professional Experience</h2>
+
+        <div class="entry">
+          <p class="entry-title">
+            Power BI Developer | Webtel Electrosoft Pvt. Ltd. | Dec 2025 &ndash; Present
+          </p>
+          <ul>
+            <li>
+              Develop Power BI dashboards for financial and operational reporting,
+              converting stakeholder requirements into structured KPIs, analytical
+              views, and management reports.
+            </li>
+            <li>
+              Design and maintain data models, relationships, and DAX measures to support
+              consistent business calculations and self-service analysis.
+            </li>
+            <li>
+              Connect Power BI solutions to SQL Server views and external data sources;
+              validate data and reconcile report outputs against source systems.
+            </li>
+            <li>
+              Manage Power BI Service activities, including workspace and semantic model
+              deployment, gateway connectivity, dataflows, and scheduled refresh
+              configuration.
+            </li>
+            <li>
+              Investigate data refresh and connectivity failures, coordinate issue
+              resolution, and apply query and report optimization practices.
+            </li>
+            <li>
+              Implement Row-Level Security (RLS) and role-based access to support secure
+              distribution of business reports.
+            </li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <p class="entry-title">
+            Senior Executive &ndash; Power BI | Market 99, Delhi | Apr 2025 &ndash; Nov 2025
+          </p>
+          <ul>
+            <li>
+              Developed retail sales and margin dashboards to monitor sales value, sales
+              quantity, gross margin, and product-level performance.
+            </li>
+            <li>
+              Designed a five-level analytical drill-down across Department, Category,
+              Subcategory, Country, and Supplier to support root-cause analysis.
+            </li>
+            <li>
+              Built dynamic DAX-driven KPI cards for Total Sales, Quantity Sold, Gross
+              Margin, and Last Sale Date.
+            </li>
+            <li>
+              Implemented Pareto-based product segmentation into Super Head, Head, Belly,
+              and Tail categories to support product prioritization.
+            </li>
+            <li>
+              Configured scheduled refresh through Power BI Service and improved report
+              responsiveness through query and model optimization.
+            </li>
+          </ul>
+        </div>
+
+        <div class="entry">
+          <p class="entry-title">
+            Data Analyst | SEB Administration Pvt. Ltd., Noida | Sep 2022 &ndash; Jul 2024
+          </p>
+          <ul>
+            <li>
+              Developed SQL queries using joins, CTEs, and stored procedures to extract,
+              transform, and prepare datasets for business reporting.
+            </li>
+            <li>
+              Designed Power BI dashboards to analyse enrolment trends and participation
+              performance.
+            </li>
+            <li>
+              Created DAX measures for revenue growth, margin, and ranking-based analysis.
+            </li>
+            <li>
+              Implemented Row-Level Security and scheduled refresh processes to support
+              controlled and timely reporting.
+            </li>
+            <li>
+              Performed SQL-based data audits, reconciled reporting discrepancies, and
+              validated data accuracy.
+            </li>
+            <li>
+              Collaborated with business stakeholders to translate reporting requirements
+              into maintainable BI solutions.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Professional Project Experience</h2>
+
+        <div class="entry">
+          <p>
+            <span class="entry-title">Finance Dashboard:</span> Developed finance-focused
+            Power BI reporting for P&amp;L, balance sheet, and cash flow analysis using SQL
+            Server and SAP Business One data. Worked on general-ledger data
+            interpretation and account-to-reporting-head mapping to organize financial
+            transactions into meaningful reporting categories.
+          </p>
+        </div>
+
+        <div class="entry">
+          <p>
+            <span class="entry-title">Sales Dashboard:</span> Built interactive retail
+            dashboards to analyse sales value, quantity, and gross margin across product
+            hierarchies. Implemented multi-level drill-down and Pareto-style
+            classification (Super Head, Head, Belly, Tail) to support product performance
+            analysis and prioritization.
+          </p>
+        </div>
+
+        <div class="entry">
+          <p>
+            <span class="entry-title">Operations Dashboard:</span> Contributed to Power BI
+            reporting for inventory and operational performance, using structured data
+            models, business measures, and interactive filters to improve visibility into
+            business metrics.
+          </p>
+        </div>
+
+        <div class="entry">
+          <p>
+            <span class="entry-title">Healthcare Dashboard:</span> Developed Power BI
+            dashboards to track enrolment trends, participation rates, and coverage
+            indicators. Applied Row-Level Security to provide controlled access to report
+            information.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Key Contributions</h2>
+        <ul>
+          <li>
+            Delivered interactive reporting solutions with KPI-driven analysis, drill-down
+            navigation, and structured data validation.
+          </li>
+          <li>
+            Supported automated reporting workflows through Power BI Service refresh
+            configuration and gateway connectivity management.
+          </li>
+        </ul>
+      </section>
+
+      <div class="footer">
+        Prashant Kumar Rai | <span class="page-no">1</span>
+      </div>
+    </div>
+
+    <!-- ============================ PAGE 2 ============================ -->
+    <div class="page">
+      <section style="margin-top: 46pt">
+        <h2>Education</h2>
+        <ul>
+          <li>
+            B.Tech, Veer Bahadur Singh Purvanchal University (VBSPU), 2020 | 72%
+          </li>
+          <li>Intermediate, Nehru Balodyan Inter College | 81%</li>
+          <li>High School, Nehru Balodyan Inter College | 80%</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Certifications &amp; Professional Development</h2>
+        <ul>
+          <li>Data Analysis with Power BI &amp; SQL &ndash; Codebasics</li>
+          <li>Master Machine Learning for Data Science &amp; AI &ndash; Codebasics</li>
+        </ul>
+      </section>
+
+      <div class="footer">
+        Prashant Kumar Rai | <span class="page-no">2</span>
+      </div>
+    </div>
+  </body>
+</html>

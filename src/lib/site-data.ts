@@ -28,10 +28,17 @@ export const siteConfig = {
   phoneDisplay: "+91 89601 88722",
   /** Placeholder — replace with the real profile URL when available. */
   linkedin: "https://www.linkedin.com/in/prashant-kumar-rai",
+  /** GitHub profile — public repositories and code samples. */
+  github: "https://github.com/PrashantRai25",
   /** Placeholder — replace with the real number in international format. */
   whatsapp: "https://wa.me/918960188722",
   /** Public path of the resume PDF (basePath-aware). Replace the file in /public. */
   resumeUrl: withBasePath("/resume.pdf"),
+  /** Portfolio photographs (basePath-aware). */
+  photos: {
+    portrait: withBasePath("/images/prashant-portrait.jpg"),
+    secondary: withBasePath("/images/prashant-portrait-2.jpg"),
+  },
   availability: {
     status: "Available for new opportunities",
     detail: "Open to full-time BI roles and freelance dashboard projects",
@@ -39,7 +46,7 @@ export const siteConfig = {
   description:
     "Power BI Developer building interactive dashboards, semantic models, DAX measures and SQL Server reporting solutions for finance, retail and operations teams.",
   longDescription:
-    "I am a Power BI Developer with 3.5+ years of professional experience across finance, retail and operations reporting. I build interactive dashboards and semantic models with DAX and Power Query, design and optimise SQL Server data layers, and deploy reporting through Microsoft Fabric workspaces with scheduled refresh, gateways and row-level security. My focus is simple: accurate data, models people can trust, and dashboards that answer business questions instead of just displaying numbers.",
+    "I am a Power BI Developer with 4+ years of professional experience across finance, retail and operations reporting. I build interactive dashboards and semantic models with DAX and Power Query, design and optimise SQL Server data layers, and deploy reporting through Microsoft Fabric workspaces with scheduled refresh, gateways and row-level security. My focus is simple: accurate data, models people can trust, and dashboards that answer business questions instead of just displaying numbers.",
   keywords: [
     "Power BI Developer",
     "Microsoft Fabric Developer",
@@ -54,11 +61,12 @@ export const siteConfig = {
 export type SocialLink = {
   label: string;
   href: string;
-  icon: "linkedin" | "whatsapp" | "mail" | "phone";
+  icon: "linkedin" | "github" | "whatsapp" | "mail" | "phone";
 };
 
 export const socialLinks: SocialLink[] = [
   { label: "LinkedIn", href: siteConfig.linkedin, icon: "linkedin" },
+  { label: "GitHub", href: siteConfig.github, icon: "github" },
   { label: "WhatsApp", href: siteConfig.whatsapp, icon: "whatsapp" },
   { label: "Phone", href: `tel:${siteConfig.phone.replace(/[^+\d]/g, "")}`, icon: "phone" },
   { label: "Email", href: `mailto:${siteConfig.email}`, icon: "mail" },
@@ -253,7 +261,7 @@ export type Dashboard = {
 export const dashboards: Dashboard[] = [
   {
     id: "financial-performance",
-    title: "Financial Performance & Cash Flow",
+    title: "Finance Dashboard",
     category: "Finance",
     description:
       "P&L, balance sheet and cash flow reporting built on SQL Server with SAP Business One as a source, including GL interpretation and account-to-reporting-head mapping.",
@@ -263,8 +271,8 @@ export const dashboards: Dashboard[] = [
   },
   {
     id: "retail-analytics",
-    title: "Retail Sales, Margin & Classification",
-    category: "Retail",
+    title: "Sales Dashboard",
+    category: "Sales",
     description:
       "Five-level drill-down analytics from Department to Supplier, with Pareto Super Head, Head, Belly and Tail classification for assortment and margin decisions.",
     url: "https://app.powerbi.com/view?r=eyJrIjoiMGJmMDgzOWUtZWRmMC00ZDQxLTk3MTMtYzQyYWQxNTJkNzIwIiwidCI6ImM2M2Q3YTg0LWZiY2QtNGI0NC1hOTZmLWNkNjM4ZDg4YzE1MSJ9",
@@ -273,7 +281,7 @@ export const dashboards: Dashboard[] = [
   },
   {
     id: "inventory-operations",
-    title: "Inventory & Operational Performance",
+    title: "Operations Dashboard",
     category: "Operations",
     description:
       "Inventory and operational performance reporting with interactive filters, structured data models and refresh configuration for dependable daily numbers.",
@@ -283,7 +291,7 @@ export const dashboards: Dashboard[] = [
   },
   {
     id: "healthcare-enrolment",
-    title: "Healthcare Enrolment & Participation",
+    title: "Healthcare Dashboard",
     category: "Healthcare",
     description:
       "Enrolment and participation analytics secured with row-level security so each stakeholder sees only their relevant segment of members.",
@@ -318,7 +326,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "financial-performance",
-    title: "Financial Performance & Cash Flow Reporting",
+    title: "Finance Dashboard",
     category: "Finance",
     description:
       "Interactive finance reporting covering profit and loss, balance sheet and cash flow, built on SQL Server with SAP Business One as a source. Included interpretation of the general ledger and mapping accounts to reporting heads so management views line up with the source books.",
@@ -331,8 +339,8 @@ export const projects: Project[] = [
   },
   {
     id: "retail-analytics",
-    title: "Retail Sales, Margin & Product Classification",
-    category: "Retail",
+    title: "Sales Dashboard",
+    category: "Sales",
     description:
       "Retail analytics with a five-level drill-down — Department, Category, Subcategory, Country and Supplier — plus Pareto classification into Super Head, Head, Belly and Tail to support assortment and margin decisions.",
     stack: ["Power BI", "DAX", "Power Query", "SQL Server"],
@@ -344,7 +352,7 @@ export const projects: Project[] = [
   },
   {
     id: "inventory-operations",
-    title: "Inventory & Operational Performance Reporting",
+    title: "Operations Dashboard",
     category: "Operations",
     description:
       "Inventory and operational performance reporting with structured data models, interactive filtering and refresh configuration so operational stakeholders always work from current numbers.",
@@ -357,7 +365,7 @@ export const projects: Project[] = [
   },
   {
     id: "healthcare-enrolment",
-    title: "Healthcare Enrolment & Participation Analytics",
+    title: "Healthcare Dashboard",
     category: "Healthcare",
     description:
       "Enrolment and participation analytics for healthcare data, secured with row-level security so each stakeholder sees only the segment of members they are responsible for.",
@@ -570,7 +578,7 @@ export const navLinks = [
 ] as const;
 
 export const stats = [
-  { value: 3.5, suffix: "+", label: "Years of Experience" },
+  { value: 4, suffix: "+", label: "Years of Experience" },
   { value: 4, suffix: "", label: "Professional Projects" },
   { value: 2, suffix: "", label: "Certifications" },
   { value: 4, suffix: "", label: "Live Dashboards" },

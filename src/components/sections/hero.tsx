@@ -1,8 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import { ArrowDown, Download, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { LinkedinIcon } from "@/components/brand-icon";
+import { GithubIcon, LinkedinIcon } from "@/components/brand-icon";
 import { MagneticButton } from "@/components/ui/magnetic-button";
 import { TypingText } from "@/components/ui/typing-text";
 import { Counter } from "@/components/ui/counter";
@@ -164,6 +165,15 @@ export function Hero() {
             >
               <LinkedinIcon size={17} />
             </a>
+            <a
+              href={siteConfig.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View GitHub profile"
+              className="grid h-11 w-11 place-items-center rounded-full border border-[var(--rule)] bg-[var(--paper-card)] text-[var(--ink)] transition hover:-translate-y-0.5 hover:border-[var(--lime)] hover:text-[var(--lime)]"
+            >
+              <GithubIcon size={17} />
+            </a>
           </motion.div>
 
           {/* Stat row */}
@@ -232,14 +242,23 @@ export function Hero() {
                   aria-hidden="true"
                   className="absolute inset-0 bg-[radial-gradient(circle_at_50%_32%,var(--lilac)_0%,transparent_62%)] opacity-70"
                 />
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-5 text-center">
-                  <span className="font-display text-[3.4rem] font-extrabold leading-none tracking-tight accent-gradient">
-                    PR
-                  </span>
-                  <span className="script-text text-xl leading-tight">
+                <Image
+                  src={siteConfig.photos.portrait}
+                  alt="Prashant Kumar Rai — Power BI Developer"
+                  fill
+                  sizes="(max-width: 1024px) 54vw, 28vw"
+                  className="object-cover"
+                  priority
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[var(--paper-deep)]/80 via-transparent to-transparent"
+                />
+                <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-2 px-4 pb-4 text-center">
+                  <span className="font-display text-[1.6rem] font-extrabold leading-none tracking-tight text-white drop-shadow">
                     Prashant
                   </span>
-                  <span className="mt-1 rounded-full bg-[var(--lime)] px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-[var(--lime-ink)]">
+                  <span className="rounded-full bg-[var(--lime)] px-3 py-1 text-[9px] font-semibold uppercase tracking-[0.18em] text-[var(--lime-ink)]">
                     Power BI Developer
                   </span>
                 </div>
@@ -285,7 +304,7 @@ export function Hero() {
             >
               <div className="bg-[var(--paper-deep)] px-5 py-4 text-[var(--ink)]">
                 <p className="font-display text-[2rem] font-extrabold leading-none">
-                  3.5<span className="text-[var(--lime)]">+</span>
+                  4<span className="text-[var(--lime)]">+</span>
                 </p>
                 <p className="mt-1 text-[10px] font-medium uppercase tracking-[0.18em] opacity-70">
                   Years in BI

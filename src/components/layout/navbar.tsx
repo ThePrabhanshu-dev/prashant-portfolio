@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { LinkedinIcon } from "@/components/brand-icon";
+import { GithubIcon, LinkedinIcon } from "@/components/brand-icon";
 import { Mail, Menu, Moon, Phone, Sun, X } from "lucide-react";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { navLinks, siteConfig } from "@/lib/site-data";
@@ -185,6 +185,15 @@ export function Navbar() {
             >
               <LinkedinIcon size={15} />
             </a>
+            <a
+              href={siteConfig.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub profile"
+              className="hidden h-9 w-9 place-items-center rounded-full border border-[var(--rule)] bg-[var(--paper-card)] text-[var(--ink)] transition hover:border-[var(--ink)] sm:grid"
+            >
+              <GithubIcon size={15} />
+            </a>
             <ThemeToggle />
             <a
               href="#contact"
@@ -286,6 +295,15 @@ export function Navbar() {
                   className="grid h-11 w-11 place-items-center rounded-full border border-[var(--rule)] bg-[var(--paper)] text-[var(--ink)]"
                 >
                   <LinkedinIcon size={17} />
+                </a>
+                <a
+                  href={siteConfig.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub profile"
+                  className="grid h-11 w-11 place-items-center rounded-full border border-[var(--rule)] bg-[var(--paper)] text-[var(--ink)]"
+                >
+                  <GithubIcon size={17} />
                 </a>
                 <a
                   href="#contact"

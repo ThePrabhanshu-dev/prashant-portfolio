@@ -8,7 +8,7 @@ import {
   Phone,
   Send,
 } from "lucide-react";
-import { LinkedinIcon } from "@/components/brand-icon";
+import { GithubIcon, LinkedinIcon } from "@/components/brand-icon";
 import { useState } from "react";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -396,6 +396,12 @@ export function Contact() {
                   href: siteConfig.linkedin,
                   icon: <LinkedinIcon size={18} />,
                   sub: "Professional profile",
+                },
+                {
+                  label: "GitHub",
+                  href: siteConfig.github,
+                  icon: <GithubIcon size={18} />,
+                  sub: "Code & dashboards",
                 },
                 {
                   label: "WhatsApp",

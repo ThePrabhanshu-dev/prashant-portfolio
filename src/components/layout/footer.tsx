@@ -1,6 +1,6 @@
 "use client";
 
-import { LinkedinIcon } from "@/components/brand-icon";
+import { GithubIcon, LinkedinIcon } from "@/components/brand-icon";
 import { Download, Mail, MessageCircle, Phone } from "lucide-react";
 import { navLinks, siteConfig } from "@/lib/site-data";
 
@@ -55,6 +55,15 @@ export function Footer() {
               LinkedIn
             </a>
             <a
+              href={siteConfig.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 rounded-full border border-[var(--rule)] px-5 py-3 font-display text-[14px] font-bold text-[var(--ink)] transition hover:-translate-y-0.5 hover:border-[var(--lime)]"
+            >
+              <GithubIcon size={16} />
+              GitHub
+            </a>
+            <a
               href={siteConfig.resumeUrl}
               className="inline-flex items-center gap-2.5 rounded-full border border-[var(--rule)] px-5 py-3 font-display text-[14px] font-bold text-[var(--ink)] transition hover:-translate-y-0.5 hover:border-[var(--lime)]"
             >
@@ -83,6 +92,11 @@ export function Footer() {
                   href: siteConfig.linkedin,
                   icon: <LinkedinIcon size={16} />,
                   label: "LinkedIn",
+                },
+                {
+                  href: siteConfig.github,
+                  icon: <GithubIcon size={16} />,
+                  label: "GitHub",
                 },
                 {
                   href: `mailto:${siteConfig.email}`,

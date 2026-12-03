@@ -128,7 +128,7 @@ const personSchema = {
     addressRegion: "Delhi NCR",
     addressCountry: "IN",
   },
-  sameAs: [siteConfig.linkedin, siteConfig.whatsapp],
+  sameAs: [siteConfig.linkedin, siteConfig.github, siteConfig.whatsapp],
   knowsAbout: [
     "Microsoft Power BI",
     "DAX",
