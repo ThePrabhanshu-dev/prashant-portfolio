@@ -26,8 +26,9 @@ export const siteConfig = {
   /** Editable — replace with the real phone number in international format. */
   phone: "+91-8960188722",
   phoneDisplay: "+91 89601 88722",
-  /** Placeholder — replace with the real profile URL when available. */
-  linkedin: "https://www.linkedin.com/in/prashant-kumar-rai",
+  /** LinkedIn profile — shared across the hero, navbar, footer, contact card and JSON-LD. */
+  linkedin:
+    "https://www.linkedin.com/in/prashant-kumar-rai-023b20193?utm_source=share_via&utm_content=profile&utm_medium=member_android",
   /** GitHub profile — public repositories and code samples. */
   github: "https://github.com/PrashantRai25",
   /** Placeholder — replace with the real number in international format. */
