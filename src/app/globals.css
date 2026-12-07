@@ -427,6 +427,24 @@ html[data-theme="light"] .paper-grain::before {
   }
 }
 
+/* Gentle hover for the floating pieces of the isometric dashboard artwork */
+.dash-art-float {
+  animation: dash-art-bob 6s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
+}
+
+@keyframes dash-art-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
 /* ==========================================================================
    ACCESSIBILITY
    ========================================================================== */

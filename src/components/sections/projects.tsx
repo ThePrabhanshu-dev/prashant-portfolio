@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { DashboardArt } from "@/components/dashboard-art";
 import { dashboards, projects } from "@/lib/site-data";
 
 export function Projects() {
@@ -112,7 +113,7 @@ export function Projects() {
         </div>
 
         {/* Screen */}
-        <div className="relative aspect-[16/10] overflow-hidden bg-[var(--paper)] sm:aspect-[16/9]">
+        <div className="relative h-[320px] w-full overflow-hidden bg-[var(--paper)] sm:h-auto sm:aspect-[16/9]">
           <AnimatePresence mode="wait">
             <motion.div
               key={project.id}
@@ -129,25 +130,37 @@ export function Projects() {
                 }}
               />
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_28%_18%,rgba(255,255,255,0.35),transparent_58%)]" />
-              <div className="absolute inset-0 grid-bg opacity-30" />
+              <div className="absolute inset-0 grid-bg opacity-20" />
 
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 text-center">
-                <span className="rounded-full bg-black/30 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-sm">
-                  {project.category}
-                </span>
-                <h3 className="font-display text-[1.6rem] font-extrabold leading-tight text-white drop-shadow sm:text-[2.4rem]">
-                  {project.title}
-                </h3>
-                <ul className="flex flex-wrap justify-center gap-2">
-                  {project.stack.map((s) => (
-                    <li
-                      key={s}
-                      className="rounded-full border border-white/25 bg-black/20 px-2.5 py-1 font-mono text-[10px] text-white/90 backdrop-blur-sm"
-                    >
-                      {s}
-                    </li>
-                  ))}
-                </ul>
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-6 pb-9 text-center sm:flex-row sm:items-center sm:gap-6 sm:px-10 sm:pb-0 sm:text-left">
+                <div className="order-2 flex flex-col items-center gap-2 sm:order-1 sm:flex-1 sm:items-start sm:gap-4">
+                  <span className="rounded-full bg-black/30 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-sm">
+                    {project.category}
+                  </span>
+                  <h3
+                    className="font-display text-[1.3rem] font-extrabold leading-tight drop-shadow sm:text-[2.4rem]"
+                    style={{ color: "#ffffff" }}
+                  >
+                    {project.title}
+                  </h3>
+                  <ul className="flex flex-wrap justify-center gap-2 sm:justify-start">
+                    {project.stack.map((s) => (
+                      <li
+                        key={s}
+                        className="rounded-full border border-white/25 bg-black/20 px-2.5 py-1 font-mono text-[10px] text-white/90 backdrop-blur-sm"
+                      >
+                        {s}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="order-1 h-[38%] w-full sm:order-2 sm:h-full sm:w-[52%]">
+                  <DashboardArt
+                    id={project.dashboardId ?? project.id}
+                    gradient={project.gradient}
+                  />
+                </div>
               </div>
             </motion.div>
           </AnimatePresence>

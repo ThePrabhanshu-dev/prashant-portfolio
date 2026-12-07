@@ -5,19 +5,8 @@ import { BarChart3, ExternalLink, Info, PieChart, TrendingUp } from "lucide-reac
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/ui/reveal";
+import { DashboardArt } from "@/components/dashboard-art";
 import { dashboards } from "@/lib/site-data";
-
-/** Deterministic mini bar chart heights so the preview is stable per card. */
-function barsFor(seed: string, count = 9): number[] {
-  let h = 0;
-  for (let i = 0; i < seed.length; i += 1) h = (h * 31 + seed.charCodeAt(i)) % 9973;
-  const out: number[] = [];
-  for (let i = 0; i < count; i += 1) {
-    h = (h * 1103515245 + 12345) % 2147483648;
-    out.push(28 + (h % 62));
-  }
-  return out;
-}
 
 export function Dashboards() {
   return (
@@ -44,16 +33,10 @@ export function Dashboards() {
                 }}
               >
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_20%,rgba(255,255,255,0.35),transparent_58%)]" />
-                <div className="absolute inset-0 grid-bg opacity-25" />
+                <div className="absolute inset-0 grid-bg opacity-20" />
 
-                <div className="absolute inset-x-0 bottom-0 flex h-24 items-end gap-1.5 px-5 pb-4">
-                  {barsFor(d.id).map((h, bi) => (
-                    <span
-                      key={bi}
-                      className="flex-1 rounded-t-sm bg-white/35 transition-all duration-500 group-hover:bg-white/55"
-                      style={{ height: `${h}%` }}
-                    />
-                  ))}
+                <div className="absolute inset-0 transition-transform duration-500 group-hover:scale-[1.04]">
+                  <DashboardArt id={d.id} gradient={d.gradient} />
                 </div>
 
                 <span className="absolute left-5 top-5 rounded-full bg-black/30 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur-sm">
