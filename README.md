@@ -64,10 +64,10 @@ The four "Live Dashboards" cards point at published Power BI reports:
 
 | # | Report | Project mapping |
 |---|---|---|
-| 1 | Financial Performance & Cash Flow Reporting | Financial Performance & Cash Flow Reporting |
-| 2 | Retail Sales, Margin & Product Classification | Retail Sales & Margin Analytics |
-| 3 | Inventory & Operational Performance Reporting | Inventory & Operational Performance |
-| 4 | Healthcare Enrolment & Participation Analytics | Healthcare Enrolment Analytics |
+| 1 | Payment Analysis & Collections Reporting | Payment Dashboard |
+| 2 | Manufacturing Efficiency & Production Reporting | Manufacturing Dashboard |
+| 3 | Revenue, Product, Return & Customer Reporting | Sales Dashboard |
+| 4 | P&L, Income Statement & Balance Sheet Reporting | Finance Dashboard |
 
 Power BI share links normally require the viewer to sign in, so the site links out instead of embedding iframes.
 

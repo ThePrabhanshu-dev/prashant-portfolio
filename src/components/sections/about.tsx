@@ -130,7 +130,7 @@ export function About() {
 
           <Reveal delay={0.08}>
             <p className="mt-5 text-[15px] leading-relaxed text-[var(--ink-muted)] sm:text-base">
-              My work spans finance, retail, inventory and healthcare reporting —
+              My work spans payment, manufacturing, sales and finance reporting —
               from SQL extraction and reconciliation through semantic modelling,
               DAX measures and final dashboard delivery. I care about solutions
               that stay maintainable long after go-live: clear structure,

@@ -45,7 +45,7 @@ export function Projects() {
       <SectionHeading
         eyebrow="Featured Projects"
         title="Selected Work"
-        description="Finance, retail, operations and healthcare reporting — modelled, measured and deployed through the Power BI Service."
+        description="Payment, manufacturing, sales and finance reporting — modelled, measured and deployed through the Power BI Service."
       />
 
       {/* Browser window */}

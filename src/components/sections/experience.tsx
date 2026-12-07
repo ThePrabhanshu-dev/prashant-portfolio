@@ -13,7 +13,7 @@ export function Experience() {
       <SectionHeading
         eyebrow="Professional Experience"
         title="Career Journey"
-        description="Roles across data analysis, KPI reporting and Power BI development for finance, retail and operations teams."
+        description="Roles across data analysis, KPI reporting and Power BI development for finance, sales, manufacturing and payments teams."
       />
 
       <div className="relative mx-auto max-w-4xl">
